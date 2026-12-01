@@ -111,17 +111,15 @@ source C:/path/to/data_digger.sql;
 2. `Products`
 3. `Orders`
 4. `OrderDetails`
-
----
+ 
 
 ## Project Structure
- 
+```
 ├── main.sql 
 ├── README.md
 └── output.txt 
-
-
----
+```
+ 
 
 ## Key Features
 
@@ -190,16 +188,6 @@ GROUP BY OrderID;
 | Orders | `CustomerID` | Customers(`CustomerID`) |
 | OrderDetails | `OrderID` | Orders(`OrderID`) |
 | OrderDetails | `ProductID` | Products(`ProductID`) |
-
-### Common Errors & Fixes
-
-| Error | Reason | Fix |
-|-------|--------|-----|
-| `ERROR 1451` | Deleting referenced parent row | Delete child rows first |
-| `ERROR 1452` | Invalid parent ID in child | Insert parent first |
-| `ERROR 1215` | Foreign key type mismatch | Match data types |
-| `ERROR 1062` | Duplicate primary key | Use unique ID |
-| `ERROR 1049` | Unknown database | Create database first |
 
 ### Safe Delete Sequence
 
