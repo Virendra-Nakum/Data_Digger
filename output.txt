@@ -1,97 +1,5 @@
-Enter password: ********
-Welcome to the MySQL monitor.  Commands end with ; or \g.
-Your MySQL connection id is 13
-Server version: 8.0.46 MySQL Community Server - GPL
-
-Copyright (c) 2000, 2026, Oracle and/or its affiliates.
-
-Oracle is a registered trademark of Oracle Corporation and/or its
-affiliates. Other names may be trademarks of their respective
-owners.
-
-Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
-
-mysql> use digger;
-Database changed
-mysql> DELETE FROM Customers WHERE CustomerID=3;
-Query OK, 0 rows affected (0.22 sec)
-
-mysql> SELECT * FROM WHERE Name='Alice'
-    ->
-    -> ;
-ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'WHERE Name='Alice'' at line 1
-mysql> SELECT * FROM Customers WHERE Name='Alice';
-+------------+-------+-------------------+----------------------+
-| CustomerID | Name  | Email             | Address              |
-+------------+-------+-------------------+----------------------+
-|          1 | Alice | alice@example.com | 99 New Street, Surat |
-+------------+-------+-------------------+----------------------+
-1 row in set (0.00 sec)
-
-mysql>
-mysql> CREATE TABLE IF NOT EXISTS Orders(
-    ->     OrderID INT AUTO_INCREMENT PRIMARY KEY,
-    ->     CustomerID INT ,
-    ->     OrderDate DATE NOT NULL,
-    ->     TotalAmount INT NOT NULL,
-    ->     FOREIGN KEY (CustomerID) REFERENCES Customers(CustomerID)
-    -> );
-Query OK, 0 rows affected (0.09 sec)
-
-mysql>
-mysql> INSERT INTO Orders(OrderID,CustomerID,OrderDate,TotalAmount)
-    -> VALUES(1, '2026-11-01', 9600),
-    -> (2, '2026-11-03', 1800),
-    -> (3, '2026-11-07', 3200),
-    -> (4, '2026-11-12', 950),
-    -> (5, '2026-11-18', 4700);
-ERROR 1136 (21S01): Column count doesn't match value count at row 1
-mysql>
-mysql>
-mysql> INSERT INTO Orders(OrderID,CustomerID,OrderDate,TotalAmount)
-    -> VALUES(101, 1, '2026-11-01', 9600),
-    -> (102, 2,'2026-11-03', 1800),
-    -> (103, 3,'2026-11-07', 3200),
-    -> (104, 4,'2026-11-12', 950),
-    -> (105, 5,'2026-11-18', 4700);
-ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`digger`.`orders`, CONSTRAINT `orders_ibfk_1` FOREIGN KEY (`CustomerID`) REFERENCES `customers` (`CustomerID`))
-mysql> DROP TABLES
-    -> ;
-ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1
-mysql> DROP TABLE;
-ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1
-mysql> DROP TABLE ORDERS
-    -> ;
-Query OK, 0 rows affected (0.04 sec)
-
-mysql>
-mysql> CREATE TABLE  IF NOT EXISTS Orders (
-    ->     OrderID INT AUTO_INCREMENT PRIMARY KEY,
-    ->     OrderDate DATE,
-    ->     TotalAmount DECIMAL(10,2),
-    ->     CustomerID INT,
-    ->     FOREIGN KEY (CustomerID) REFERENCES customers(CustomerID)
-    -> );
-Query OK, 0 rows affected (0.06 sec)
-
-mysql>
-mysql> INSERT INTO Orders (OrderID, OrderDate, TotalAmount,CustomerID)
-    -> VALUES
-    -> (101, '2026-11-01', 2500.00,1),
-    -> (102, '2026-11-02', 3500.50,2),
-    -> (103, '2026-11-03', 1500.00,3),
-    -> (104, '2026-11-04', 4500.75,4),
-    -> (105, '2026-11-05', 2000.00,5);
-ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`digger`.`orders`, CONSTRAINT `orders_ibfk_1` FOREIGN KEY (`CustomerID`) REFERENCES `customers` (`CustomerID`))
-mysql>
-mysql> SELECT * FROM Orders;
-Empty set (0.00 sec)
-
-mysql> drop database digger;
-Query OK, 2 rows affected (0.10 sec)
-
 mysql> CREATE DATABASE IF NOT EXISTS Data_Digger;
-Query OK, 1 row affected (0.01 sec)
+Query OK, 1 row affected, 1 warning (0.01 sec)
 
 mysql> USE Data_Digger;
 Database changed
@@ -103,48 +11,56 @@ mysql> CREATE TABLE if not EXISTS Customers(
     ->     Name VARCHAR(30) NOT NULL,
     ->     Email VARCHAR(30) NOT NULL,
     ->     Address VARCHAR(50) NOT NULL);
-Query OK, 0 rows affected (0.23 sec)
+Query OK, 0 rows affected, 1 warning (0.01 sec)
 
 mysql>
 mysql>
 mysql> INSERT INTO Customers (CustomerID, Name, Email, Address)
-    -> VALUES(1, 'Virendra Nakum', 'virendra@example.com', '12 Green Street, Mumbai'),
-    -> (2, 'Bhavya Sahetya','bhavya@example.com', '45 Park Road, Delhi'),
-    -> (3, 'Dev Thakkar', 'dev@example.com', '78 Lake View, Pune'),
-    -> (4, 'Indrajit Jadeda', 'indrajit@example.com', '23 Hill Colony, Jaipur'),
-    -> (5, 'Alice', 'alice@example.com', '90 River Side, Ahmedabad');
-Query OK, 5 rows affected (0.01 sec)
-Records: 5  Duplicates: 0  Warnings: 0
-
+    -> VALUES
+    -> (1, 'Virendra Nakum', 'virendra@gmail.com', '12 Green Street, Mumbai'),
+    -> (2, 'Bhavya Sahetya', 'bhavya@gmail.com', '45 Park Road, Delhi'),
+    -> (3, 'Dev Thakkar', 'dev@gmail.com', '78 Lake View, Pune'),
+    -> (4, 'Indrajit Jadeda', 'indrajit@gmail.com', '23 Hill Colony, Jaipur'),
+    -> (5, 'Alice', 'alice@gmail.com', '90 River Side, Ahmedabad'),
+    -> (6, 'Anjli Mehta', 'anjli@gmail.com', '11 MG Road, Surat'),
+    -> (7, 'Ketal', 'ketal@gmail.com', '56 Station Road, Vadodara'),
+    -> (8, 'Visvakarma', 'visvakarma@gmail.com', '34 Garden City, Rajkot'),
+    -> (9, 'Gaurav', 'gaurav@gmail.com', '67 Sunset Boulevard, Nashik'),
+    -> (10, 'Vatshal Solanki', 'vatsal@gmail.com', '89 Palm Avenue, Indore');
+ERROR 1062 (23000): Duplicate entry '1' for key 'customers.PRIMARY'
 mysql>
 mysql> SELECT * FROM Customers;
-+------------+-----------------+----------------------+--------------------------+
-| CustomerID | Name            | Email                | Address                  |
-+------------+-----------------+----------------------+--------------------------+
-|          1 | Virendra Nakum  | virendra@example.com | 12 Green Street, Mumbai  |
-|          2 | Bhavya Sahetya  | bhavya@example.com   | 45 Park Road, Delhi      |
-|          3 | Dev Thakkar     | dev@example.com      | 78 Lake View, Pune       |
-|          4 | Indrajit Jadeda | indrajit@example.com | 23 Hill Colony, Jaipur   |
-|          5 | Alice           | alice@example.com    | 90 River Side, Ahmedabad |
-+------------+-----------------+----------------------+--------------------------+
-5 rows in set (0.00 sec)
++------------+-----------------+----------------------+-----------------------------+
+| CustomerID | Name            | Email                | Address                     |
++------------+-----------------+----------------------+-----------------------------+
+|          1 | Virendra Nakum  | virendra@gmail.com   | 12 Green Street, Mumbai     |
+|          2 | Bhavya Sahetya  | bhavya@gmail.com     | 45 Park Road, Delhi         |
+|          3 | Dev Thakkar     | dev@gmail.com        | 78 Lake View, Pune          |
+|          4 | Indrajit Jadeda | indrajit@gmail.com   | 23 Hill Colony, Jaipur      |
+|          5 | Alice           | alice@gmail.com      | 99 New Street, Surat        |
+|          6 | Anjli Mehta     | anjli@gmail.com      | 11 MG Road, Surat           |
+|          7 | Ketal           | ketal@gmail.com      | 56 Station Road, Vadodara   |
+|          8 | Visvakarma      | visvakarma@gmail.com | 34 Garden City, Rajkot      |
+|          9 | Gaurav          | gaurav@gmail.com     | 67 Sunset Boulevard, Nashik |
++------------+-----------------+----------------------+-----------------------------+
+9 rows in set (0.00 sec)
 
 mysql>
 mysql> UPDATE Customers SET Address ='99 New Street, Surat' WHERE CustomerID=5;
-Query OK, 1 row affected (0.01 sec)
-Rows matched: 1  Changed: 1  Warnings: 0
+Query OK, 0 rows affected (0.00 sec)
+Rows matched: 1  Changed: 0  Warnings: 0
 
 mysql>
 mysql> SELECT * FROM Customers WHERE Name='Alice';
-+------------+-------+-------------------+----------------------+
-| CustomerID | Name  | Email             | Address              |
-+------------+-------+-------------------+----------------------+
-|          5 | Alice | alice@example.com | 99 New Street, Surat |
-+------------+-------+-------------------+----------------------+
++------------+-------+-----------------+----------------------+
+| CustomerID | Name  | Email           | Address              |
++------------+-------+-----------------+----------------------+
+|          5 | Alice | alice@gmail.com | 99 New Street, Surat |
++------------+-------+-----------------+----------------------+
 1 row in set (0.00 sec)
 
 mysql>
-mysql> DELETE FROM customers WHERE CustomerID=102;
+mysql> DELETE FROM customers WHERE CustomerID=10;
 Query OK, 0 rows affected (0.00 sec)
 
 mysql>
@@ -157,32 +73,38 @@ mysql> CREATE TABLE IF NOT EXISTS Orders(
     ->     OrderDate DATE NOT NULL,
     ->     TotalAmount INT NOT NULL,
     ->     FOREIGN KEY (CustomerID) REFERENCES Customers(CustomerID));
-Query OK, 0 rows affected (0.07 sec)
+Query OK, 0 rows affected, 1 warning (0.01 sec)
 
 mysql>
 mysql>
-mysql> INSERT INTO Orders(OrderID,CustomerID,OrderDate,TotalAmount)
-    -> VALUES(101, 1, '2026-11-01', 9600),
-    -> (102, 2,'2026-11-03', 1800),
-    -> (103, 3,'2026-11-07', 3200),
-    -> (104, 4,'2026-11-12', 950),
-    -> (105, 5,'2026-11-18', 4700);
-Query OK, 5 rows affected (0.01 sec)
-Records: 5  Duplicates: 0  Warnings: 0
+mysql> INSERT INTO Orders(OrderID, CustomerID, OrderDate, TotalAmount)
+    -> VALUES
+    -> (101, 1, '2026-11-01', 9600),
+    -> (102, 2, '2026-11-05', 6200),
+    -> (103, 3, '2026-11-07', 3200),
+    -> (104, 4, '2026-11-12', 950),
+    -> (105, 5, '2026-11-18', 4700),
+    -> (106, 6, '2026-11-21', 5400),
+    -> (107, 7, '2026-11-23', 2750),
+    -> (108, 8, '2026-11-25', 6800);
+Query OK, 8 rows affected (0.01 sec)
+Records: 8  Duplicates: 0  Warnings: 0
 
-mysql>
 mysql>
 mysql> SELECT * FROM Orders;
 +---------+------------+------------+-------------+
 | OrderID | CustomerID | OrderDate  | TotalAmount |
 +---------+------------+------------+-------------+
 |     101 |          1 | 2026-11-01 |        9600 |
-|     102 |          2 | 2026-11-03 |        1800 |
+|     102 |          2 | 2026-11-05 |        6200 |
 |     103 |          3 | 2026-11-07 |        3200 |
 |     104 |          4 | 2026-11-12 |         950 |
 |     105 |          5 | 2026-11-18 |        4700 |
+|     106 |          6 | 2026-11-21 |        5400 |
+|     107 |          7 | 2026-11-23 |        2750 |
+|     108 |          8 | 2026-11-25 |        6800 |
 +---------+------------+------------+-------------+
-5 rows in set (0.00 sec)
+8 rows in set (0.00 sec)
 
 mysql>
 mysql> SELECT * FROM Orders WHERE CustomerID=1;
@@ -195,12 +117,12 @@ mysql> SELECT * FROM Orders WHERE CustomerID=1;
 
 mysql>
 mysql> UPDATE Orders SET TotalAmount=9800 WHERE OrderID=101;
-Query OK, 1 row affected (0.01 sec)
+Query OK, 1 row affected (0.02 sec)
 Rows matched: 1  Changed: 1  Warnings: 0
 
 mysql>
-mysql> DELETE FROM Orders WHERE OrderID=104;
-Query OK, 1 row affected (0.01 sec)
+mysql> DELETE FROM Orders WHERE OrderID=109;
+Query OK, 0 rows affected (0.00 sec)
 
 mysql>
 mysql> SELECT * FROM Orders WHERE OrderDate BETWEEN '2026-11-01' AND '2026-11-30';
@@ -208,11 +130,15 @@ mysql> SELECT * FROM Orders WHERE OrderDate BETWEEN '2026-11-01' AND '2026-11-30
 | OrderID | CustomerID | OrderDate  | TotalAmount |
 +---------+------------+------------+-------------+
 |     101 |          1 | 2026-11-01 |        9800 |
-|     102 |          2 | 2026-11-03 |        1800 |
+|     102 |          2 | 2026-11-05 |        6200 |
 |     103 |          3 | 2026-11-07 |        3200 |
+|     104 |          4 | 2026-11-12 |         950 |
 |     105 |          5 | 2026-11-18 |        4700 |
+|     106 |          6 | 2026-11-21 |        5400 |
+|     107 |          7 | 2026-11-23 |        2750 |
+|     108 |          8 | 2026-11-25 |        6800 |
 +---------+------------+------------+-------------+
-4 rows in set (0.00 sec)
+8 rows in set (0.00 sec)
 
 mysql>
 mysql> SELECT MAX(TotalAmount) AS HighestAmount FROM Orders;
@@ -221,13 +147,13 @@ mysql> SELECT MAX(TotalAmount) AS HighestAmount FROM Orders;
 +---------------+
 |          9800 |
 +---------------+
-1 row in set (0.01 sec)
+1 row in set (0.00 sec)
 
 mysql> SELECT MIN(TotalAmount) AS LowestAmount FROM Orders;
 +--------------+
 | LowestAmount |
 +--------------+
-|         1800 |
+|          950 |
 +--------------+
 1 row in set (0.00 sec)
 
@@ -235,7 +161,7 @@ mysql> SELECT AVG(TotalAmount) AS AverageAmount FROM Orders;
 +---------------+
 | AverageAmount |
 +---------------+
-|     4875.0000 |
+|     4975.0000 |
 +---------------+
 1 row in set (0.00 sec)
 
@@ -248,7 +174,7 @@ mysql> CREATE TABLE IF NOT EXISTS Products(
     ->     ProductName VARCHAR(30) NOT NULL,
     ->     Price DECIMAL(10,2) NOT NULL,
     ->     Stock INT NOT NULL);
-Query OK, 0 rows affected (0.08 sec)
+Query OK, 0 rows affected, 1 warning (0.01 sec)
 
 mysql>
 mysql>
@@ -258,10 +184,12 @@ mysql> INSERT INTO Products (ProductName, Price, Stock)
     -> ('Book', 250.00, 20),
     -> ('Bag', 1500.00, 30),
     -> ('Bottle', 800.00, 50),
-    -> ('Chair', 12000.00, 15),
-    -> ('Table', 200.00, 0);
-Query OK, 6 rows affected (0.03 sec)
-Records: 6  Duplicates: 0  Warnings: 0
+    -> ('Laptop', 45000.00, 8),
+    -> ('Mouse', 650.00, 40),
+    -> ('Keyboard', 1200.00, 25),
+    -> ('Headphones', 2200.00, 12);
+Query OK, 8 rows affected (0.01 sec)
+Records: 8  Duplicates: 0  Warnings: 0
 
 mysql>
 mysql> SELECT * FROM Products;
@@ -270,35 +198,55 @@ mysql> SELECT * FROM Products;
 +-----------+-------------+----------+-------+
 |         1 | Pen         |   550.00 |    10 |
 |         2 | Book        |   250.00 |    20 |
-|         3 | Bag         |  1500.00 |    30 |
+|         3 | Bag         |  2000.00 |    30 |
 |         4 | Bottle      |   800.00 |    50 |
-|         5 | Chair       | 12000.00 |    15 |
-|         6 | Table       |   200.00 |     0 |
+|         5 | Laptop      | 45000.00 |     8 |
+|         6 | Mouse       |   650.00 |    40 |
+|         7 | Keyboard    |  1200.00 |    25 |
+|         8 | Headphones  |  2200.00 |    12 |
+|         9 | Pen         |   550.00 |    10 |
+|        10 | Book        |   250.00 |    20 |
+|        11 | Bag         |  1500.00 |    30 |
+|        12 | Bottle      |   800.00 |    50 |
+|        13 | Laptop      | 45000.00 |     8 |
+|        14 | Mouse       |   650.00 |    40 |
+|        15 | Keyboard    |  1200.00 |    25 |
+|        16 | Headphones  |  2200.00 |    12 |
 +-----------+-------------+----------+-------+
-6 rows in set (0.00 sec)
+16 rows in set (0.00 sec)
 
 mysql>
 mysql> SELECT * FROM Products ORDER BY Price DESC;
 +-----------+-------------+----------+-------+
 | ProductID | ProductName | Price    | Stock |
 +-----------+-------------+----------+-------+
-|         5 | Chair       | 12000.00 |    15 |
-|         3 | Bag         |  1500.00 |    30 |
+|         5 | Laptop      | 45000.00 |     8 |
+|        13 | Laptop      | 45000.00 |     8 |
+|         8 | Headphones  |  2200.00 |    12 |
+|        16 | Headphones  |  2200.00 |    12 |
+|         3 | Bag         |  2000.00 |    30 |
+|        11 | Bag         |  1500.00 |    30 |
+|         7 | Keyboard    |  1200.00 |    25 |
+|        15 | Keyboard    |  1200.00 |    25 |
 |         4 | Bottle      |   800.00 |    50 |
+|        12 | Bottle      |   800.00 |    50 |
+|         6 | Mouse       |   650.00 |    40 |
+|        14 | Mouse       |   650.00 |    40 |
 |         1 | Pen         |   550.00 |    10 |
+|         9 | Pen         |   550.00 |    10 |
 |         2 | Book        |   250.00 |    20 |
-|         6 | Table       |   200.00 |     0 |
+|        10 | Book        |   250.00 |    20 |
 +-----------+-------------+----------+-------+
-6 rows in set (0.00 sec)
+16 rows in set (0.00 sec)
 
 mysql>
 mysql> UPDATE Products SET Price=2000.00 WHERE ProductName='Bag';
-Query OK, 1 row affected (0.03 sec)
-Rows matched: 1  Changed: 1  Warnings: 0
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 2  Changed: 1  Warnings: 0
 
 mysql>
 mysql> DELETE FROM Products WHERE Stock=0;
-Query OK, 1 row affected (0.03 sec)
+Query OK, 0 rows affected (0.00 sec)
 
 mysql>
 mysql> SELECT * FROM Products WHERE Price BETWEEN 500 AND 2000;
@@ -308,15 +256,22 @@ mysql> SELECT * FROM Products WHERE Price BETWEEN 500 AND 2000;
 |         1 | Pen         |  550.00 |    10 |
 |         3 | Bag         | 2000.00 |    30 |
 |         4 | Bottle      |  800.00 |    50 |
+|         6 | Mouse       |  650.00 |    40 |
+|         7 | Keyboard    | 1200.00 |    25 |
+|         9 | Pen         |  550.00 |    10 |
+|        11 | Bag         | 2000.00 |    30 |
+|        12 | Bottle      |  800.00 |    50 |
+|        14 | Mouse       |  650.00 |    40 |
+|        15 | Keyboard    | 1200.00 |    25 |
 +-----------+-------------+---------+-------+
-3 rows in set (0.00 sec)
+10 rows in set (0.00 sec)
 
 mysql>
 mysql> SELECT MAX(Price) AS MaximumPrice FROM Products;
 +--------------+
 | MaximumPrice |
 +--------------+
-|     12000.00 |
+|     45000.00 |
 +--------------+
 1 row in set (0.00 sec)
 
@@ -340,54 +295,62 @@ mysql> CREATE TABLE IF NOT EXISTS OrderDetails(
     ->     SubTotal DECIMAL(10,2) NOT NULL,
     ->     FOREIGN KEY (OrderID) REFERENCES Orders(OrderID),
     ->     FOREIGN KEY (ProductID) REFERENCES Products(ProductID));
-Query OK, 0 rows affected (0.16 sec)
+Query OK, 0 rows affected, 1 warning (0.01 sec)
 
 mysql>
 mysql> INSERT INTO OrderDetails (OrderID, ProductID, Quantity, SubTotal)
     -> VALUES
-    -> (101, 1, 1, 55000.00),
-    -> (102, 4, 3, 2400.00),
-    -> (103, 3, 2, 3000.00),
-    -> (105, 2, 1, 25000.00),
-    -> (105, 5, 1, 12000.00);
-Query OK, 5 rows affected (0.01 sec)
-Records: 5  Duplicates: 0  Warnings: 0
+    -> (101, 1, 2, 1100.00),
+    -> (102, 2, 1, 250.00),
+    -> (103, 3, 1, 1500.00),
+    -> (104, 4, 3, 2400.00),
+    -> (105, 5, 1, 12000.00),
+    -> (106, 6, 2, 400.00),
+    -> (107, 7, 1, 45000.00),
+    -> (108, 8, 2, 1300.00);
+Query OK, 8 rows affected (0.01 sec)
+Records: 8  Duplicates: 0  Warnings: 0
 
-mysql>
 mysql>
 mysql> SELECT * FROM OrderDetails;
 +---------------+---------+-----------+----------+----------+
 | OrderDetailID | OrderID | ProductID | Quantity | SubTotal |
 +---------------+---------+-----------+----------+----------+
-|             1 |     101 |         1 |        1 | 55000.00 |
-|             2 |     102 |         4 |        3 |  2400.00 |
-|             3 |     103 |         3 |        2 |  3000.00 |
-|             4 |     105 |         2 |        1 | 25000.00 |
-|             5 |     105 |         5 |        1 | 12000.00 |
+|             9 |     101 |         1 |        2 |  1100.00 |
+|            10 |     102 |         2 |        1 |   250.00 |
+|            11 |     103 |         3 |        1 |  1500.00 |
+|            12 |     104 |         4 |        3 |  2400.00 |
+|            13 |     105 |         5 |        1 | 12000.00 |
+|            14 |     106 |         6 |        2 |   400.00 |
+|            15 |     107 |         7 |        1 | 45000.00 |
+|            16 |     108 |         8 |        2 |  1300.00 |
 +---------------+---------+-----------+----------+----------+
-5 rows in set (0.00 sec)
+8 rows in set (0.00 sec)
 
 mysql>
 mysql> SELECT * FROM OrderDetails WHERE OrderID=105;
 +---------------+---------+-----------+----------+----------+
 | OrderDetailID | OrderID | ProductID | Quantity | SubTotal |
 +---------------+---------+-----------+----------+----------+
-|             4 |     105 |         2 |        1 | 25000.00 |
-|             5 |     105 |         5 |        1 | 12000.00 |
+|            13 |     105 |         5 |        1 | 12000.00 |
 +---------------+---------+-----------+----------+----------+
-2 rows in set (0.00 sec)
+1 row in set (0.00 sec)
 
 mysql>
 mysql> SELECT OrderID, SUM(SubTotal) AS TotalRevenue FROM OrderDetails GROUP BY OrderID;
 +---------+--------------+
 | OrderID | TotalRevenue |
 +---------+--------------+
-|     101 |     55000.00 |
-|     102 |      2400.00 |
-|     103 |      3000.00 |
-|     105 |     37000.00 |
+|     101 |      1100.00 |
+|     102 |       250.00 |
+|     103 |      1500.00 |
+|     104 |      2400.00 |
+|     105 |     12000.00 |
+|     106 |       400.00 |
+|     107 |     45000.00 |
+|     108 |      1300.00 |
 +---------+--------------+
-4 rows in set (0.00 sec)
+8 rows in set (0.00 sec)
 
 mysql>
 mysql> SELECT ProductID, SUM(Quantity) AS TotalSold FROM OrderDetails
@@ -396,8 +359,8 @@ mysql> SELECT ProductID, SUM(Quantity) AS TotalSold FROM OrderDetails
 | ProductID | TotalSold |
 +-----------+-----------+
 |         4 |         3 |
-|         3 |         2 |
-|         1 |         1 |
+|         1 |         2 |
+|         6 |         2 |
 +-----------+-----------+
 3 rows in set (0.00 sec)
 
@@ -411,5 +374,10 @@ mysql> SELECT ProductID, COUNT(*) AS TimesSold FROM OrderDetails GROUP BY Produc
 |         3 |         1 |
 |         4 |         1 |
 |         5 |         1 |
+|         6 |         1 |
+|         7 |         1 |
+|         8 |         1 |
 +-----------+-----------+
-5 rows in set (0.00 sec)
+8 rows in set (0.00 sec)
+
+mysql>

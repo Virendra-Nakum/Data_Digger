@@ -1,223 +1,210 @@
-# 🗄️ Data Digger — SQL Database Project
+# 🗄️ Data Digger – E-Commerce SQL Database Project
 
-### A Complete Relational Database Project Using MySQL
+### A Relational Database Management Project Using MySQL
 
----
+## 📌 Project Overview
 
-## Project Title & Subtitle
+**Data Digger** is a hands-on SQL database project designed to demonstrate the fundamentals of relational database management using MySQL.
 
-**Data Digger — SQL Database Project**
+The project simulates a small e-commerce database system that manages customer information, orders, product details, and order transactions.
 
-A hands-on SQL project that builds a small e-commerce database with **Customers**, **Orders**, **Products**, and **OrderDetails** tables.
+It consists of four interconnected tables designed using Primary Keys and Foreign Keys to maintain relationships and data integrity.
 
----
+## 🎯 Project Objectives
 
-## Project Overview
+- Design and implement a relational database.
+- Understand relationships between multiple tables.
+- Perform CRUD operations using SQL.
+- Apply database constraints for data integrity.
+- Analyze business data using aggregate functions.
+- Retrieve meaningful information using filtering, sorting, and grouping.
 
-This project demonstrates how a real business stores and manages data using a **relational database**.
-
-The database `Data_Digger` contains four linked tables:
-
-- **Customers** — stores customer details
-- **Orders** — stores order information linked to customers
-- **Products** — stores product catalogue with price and stock
-- **OrderDetails** — stores line items linking orders and products
-
-Every table is connected using **primary keys** and **foreign keys**.
-
----
-
-## Projects Included
+## 🗂️ Database Modules
 
 | # | Module | Description |
-|---|--------|-------------|
-| 1 | **Customers Module** | Create table, insert 5 records, update address, search by name, delete |
-| 2 | **Orders Module** | Foreign key table, 5 orders, filter, update, delete, date range, MAX/MIN/AVG |
-| 3 | **Products Module** | 6 products, sort by price, update, delete out-of-stock, range filter |
-| 4 | **OrderDetails Module** | Two foreign keys, 5 rows, SUM revenue, top 3, COUNT sales |
+|---|---|---|
+| 1 | Customers | Manage customer information, update addresses, search records, and delete customers. |
+| 2 | Orders | Store customer orders, manage order records, filter by dates, and calculate order statistics. |
+| 3 | Products | Maintain product information, manage prices and stock, and filter products by price. |
+| 4 | OrderDetails | Manage order line items, connect products with orders, and analyze sales performance. |
 
----
+## 🛠️ Technologies & Concepts Used
 
-## Technologies Used
+| Technology / Concept | Purpose |
+|---|---|
+| MySQL 8.0+ | Relational Database Management System |
+| SQL | Database querying and management |
+| MySQL Workbench | Graphical database management tool |
+| DDL | CREATE DATABASE, CREATE TABLE |
+| DML | INSERT, UPDATE, DELETE |
+| DQL | SELECT, WHERE, ORDER BY |
+| Aggregate Functions | SUM(), COUNT(), AVG(), MAX(), MIN() |
+| Constraints | PRIMARY KEY, FOREIGN KEY, NOT NULL |
+| Data Analysis | GROUP BY, HAVING, BETWEEN, LIMIT |
+| Joins | Retrieving related data from multiple tables |
 
-| Technology | Purpose |
-|------------|---------|
-| **MySQL 8.0+** | Relational database management system |
-| **SQL** | Query language for data manipulation |
-| **MySQL Workbench** | GUI tool to execute queries |
-| **DDL** | `CREATE TABLE`, `CREATE DATABASE` |
-| **DML** | `INSERT`, `UPDATE`, `DELETE` |
-| **DQL** | `SELECT`, `JOIN`, `GROUP BY`, `ORDER BY` |
-| **Aggregate Functions** | `SUM()`, `COUNT()`, `MAX()`, `MIN()`, `AVG()` |
-| **Constraints** | `PRIMARY KEY`, `FOREIGN KEY`, `AUTO_INCREMENT`, `NOT NULL` |
-
----
-
-## Installation & Requirements
+## ⚙️ Installation & Requirements
 
 ### Requirements
 
 - MySQL Server 8.0 or above
-- MySQL Workbench (recommended)
-- Windows / macOS / Linux
+- MySQL Workbench (Recommended)
+- Windows, macOS, or Linux
 
-### Installation Steps
+### Installation
 
-**1. Install MySQL**
+**1. Install MySQL Server**
 
-Download from: [https://dev.mysql.com/downloads/](https://dev.mysql.com/downloads/)
+Download: https://dev.mysql.com/downloads/mysql/
 
 **2. Install MySQL Workbench**
 
-Download from: [https://dev.mysql.com/downloads/workbench/](https://dev.mysql.com/downloads/workbench/)
+Download: https://dev.mysql.com/downloads/workbench/
 
-**3. Verify installation**
+**3. Verify MySQL Installation**
+
+Open your terminal or command prompt and execute:
 
 ```bash
 mysql --version
 ```
 
-Expected output:
+## ▶️ How to Run the Project
 
-**4. Add MySQL to PATH (Windows)**
+### Method 1: MySQL Workbench
 
----
+1. Open MySQL Workbench.
+2. Connect to your local MySQL server.
+3. Select File → Open SQL Script.
+4. Open `main.sql`.
+5. Execute the SQL script using the lightning button.
 
-## How to Run the Project
+### Method 2: Command Line
 
-### Method 1 — MySQL Workbench
-
-1. Open **MySQL Workbench**
-2. Connect to your local server
-3. Click **File → Open SQL Script**
-4. Select `data_digger.sql`
-5. Click the ⚡ **Execute** button
-
-### Method 2 — Command Line
+Navigate to the project directory and execute:
 
 ```bash
-mysql -u root -p < data_digger.sql
+mysql -u root -p < main.sql
 ```
 
-### Method 3 — Inside MySQL Shell
+### Method 3: MySQL Shell
 
 ```sql
-source C:/path/to/data_digger.sql;
+SOURCE C:/path/to/main.sql;
 ```
 
-### Execution Order
+### Recommended Table Creation Order
 
-1. `Customers`
-2. `Products`
-3. `Orders`
-4. `OrderDetails`
- 
+1. Customers
+2. Products
+3. Orders
+4. OrderDetails
 
-## Project Structure
-```
-├── main.sql 
-├── README.md
-└── output.txt 
-```
- 
+This order ensures that referenced parent tables exist before their dependent tables are created.
 
-## Key Features
+## ✨ Key Features
 
-- ✅ **Relational Design** — 4 tables with primary and foreign keys
-- ✅ **Data Integrity** — `NOT NULL` and `FOREIGN KEY` constraints
-- ✅ **Auto Increment IDs** — Primary keys generate automatically
-- ✅ **CRUD Operations** — Full Create, Read, Update, Delete
-- ✅ **Joins** — Combine data from multiple tables
-- ✅ **Aggregate Analysis** — Revenue, averages, highest, lowest
-- ✅ **Grouping** — Order-wise and product-wise summaries
-- ✅ **Ranking** — Top 3 most sold products
-- ✅ **Date Filtering** — Orders within a date range
-- ✅ **Clean Formatting** — Commented and readable code
+- **Relational Database Design:** Four interconnected tables with primary and foreign key relationships.
+- **Data Integrity:** Uses NOT NULL and FOREIGN KEY constraints.
+- **Auto Increment:** Automatically generates primary key values.
+- **CRUD Operations:** Supports Create, Read, Update, and Delete operations.
+- **Data Filtering:** Retrieves records using WHERE and BETWEEN.
+- **Data Sorting:** Organizes records using ORDER BY ASC and DESC.
+- **Aggregate Analysis:** Calculates totals, averages, maximums, and minimums.
+- **Data Grouping:** Summarizes order-wise and product-wise information.
+- **Sales Analysis:** Identifies the top three products based on quantities sold.
+- **Date Filtering:** Retrieves orders within a specified date range.
 
-### Sample Query — Top 3 Products
+## 💻 Sample SQL Queries
+
+### 1. Top 3 Best-Selling Products
 
 ```sql
-SELECT ProductID, SUM(Quantity) AS TotalSold
+SELECT
+    ProductID,
+    SUM(Quantity) AS TotalSold
 FROM OrderDetails
 GROUP BY ProductID
 ORDER BY TotalSold DESC
 LIMIT 3;
 ```
 
-### Sample Query — Revenue Per Order
+### 2. Revenue Per Order
 
 ```sql
-SELECT OrderID, SUM(SubTotal) AS TotalRevenue
+SELECT
+    OrderID,
+    SUM(SubTotal) AS TotalRevenue
 FROM OrderDetails
 GROUP BY OrderID;
 ```
 
----
-
-## Learning Outcomes
-
-- How to design a **normalized relational database**
-- Difference between **primary key** and **foreign key**
-- How foreign keys enforce **referential integrity**
-- Writing **DDL** statements
-- Using **DML** to insert, update, and delete
-- Filtering with `WHERE`, `BETWEEN`, and date functions
-- Sorting with `ORDER BY ASC / DESC`
-- Grouping with `GROUP BY` and `HAVING`
-- Aggregate functions: `SUM()`, `COUNT()`, `AVG()`, `MAX()`, `MIN()`
-- Joining tables with `INNER JOIN`
-- Why delete order matters when foreign keys exist
-
----
-
-## Useful Project Information
-
-### Database Details
-
-| Property | Value |
-|----------|-------|
-| Database Name | `Data_Digger` |
-| Total Tables | 4 |
-| Total Records | 21 |
-| Engine | InnoDB |
-
-### Table Relationships
-
-| Child Table | Foreign Key | References |
-|-------------|-------------|------------|
-| Orders | `CustomerID` | Customers(`CustomerID`) |
-| OrderDetails | `OrderID` | Orders(`OrderID`) |
-| OrderDetails | `ProductID` | Products(`ProductID`) |
-
-### Safe Delete Sequence
+### 3. Highest Product Price
 
 ```sql
-DELETE FROM OrderDetails WHERE OrderID = 103;
-DELETE FROM Orders WHERE OrderID = 103;
-DELETE FROM Customers WHERE CustomerID = 3;
+SELECT MAX(Price) AS MaximumPrice
+FROM Products;
 ```
 
-### Verification Queries
+### 4. Filter Orders by Date
 
 ```sql
-SELECT * FROM Customers;
-SELECT * FROM Orders;
-SELECT * FROM Products;
-SELECT * FROM OrderDetails;
+SELECT *
+FROM Orders
+WHERE OrderDate BETWEEN '2026-11-01' AND '2026-11-30';
 ```
 
-### Future Improvements
+## 🔗 Database Relationships
 
-- Add `ON DELETE CASCADE`
-- Add a `Categories` table
-- Add `Payment` and `Shipping` tables
-- Create **views** for reports
-- Add **stored procedures**
-- Add **indexes**
-- Build a front-end with Python or PHP
+The database uses the following relationships:
 
----
+| Child Table | Foreign Key | Parent Table |
+|---|---|---|
+| Orders | CustomerID | Customers(CustomerID) |
+| OrderDetails | OrderID | Orders(OrderID) |
+| OrderDetails | ProductID | Products(ProductID) |
 
-## Author 
-**Virendra Nakum** 
+These relationships help maintain referential integrity across the database.
+
+## 📁 Project Structure
+
+```text
+Data_Digger/
+│
+├── README.md
+├── main.sql
+└── output.txt
+```
+
+## 📚 Learning Outcomes
+
+Through this project, I gained practical experience in:
+
+- Creating and managing relational databases.
+- Understanding Primary Keys and Foreign Keys.
+- Implementing database relationships.
+- Performing CRUD operations.
+- Writing SQL queries using different clauses.
+- Working with aggregate functions.
+- Applying GROUP BY and HAVING.
+- Understanding INNER JOIN operations.
+- Managing data integrity and foreign key constraints.
+- Performing basic sales and revenue analysis.
+
+## 🚀 Future Enhancements
+
+The project can be extended with the following features:
+
+- Add a Categories table for product classification.
+- Implement Payment and Shipping modules.
+- Create SQL Views for business reports.
+- Implement Stored Procedures.
+- Add Indexes to improve query performance.
+- Introduce ON DELETE CASCADE where appropriate.
+- Integrate the database with a Python or PHP application.
+- Build a simple dashboard for sales analysis.
+
+## 👨‍💻 Author
+
+**Virendra Nakum**
  
