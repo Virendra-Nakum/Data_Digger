@@ -1,12 +1,17 @@
 CREATE DATABASE IF NOT EXISTS Data_Digger;
 USE Data_Digger;
+ 
+DROP TABLE IF EXISTS OrderDetails;
+DROP TABLE IF EXISTS Orders;
+DROP TABLE IF EXISTS Products;
+DROP TABLE IF EXISTS Customers;
 
 -- Customers Table
 
-CREATE TABLE if not EXISTS Customers(
+CREATE TABLE IF NOT EXISTS Customers(
     CustomerID INT AUTO_INCREMENT PRIMARY KEY,
     Name VARCHAR(30) NOT NULL,
-    Email VARCHAR(30) NOT NULL,
+    Email VARCHAR(30) NOT NULL UNIQUE,
     Address VARCHAR(50) NOT NULL);
 
 
@@ -36,9 +41,9 @@ DELETE FROM customers WHERE CustomerID=10;
 
 CREATE TABLE IF NOT EXISTS Orders(
     OrderID INT AUTO_INCREMENT PRIMARY KEY,
-    CustomerID INT ,
+    CustomerID INT NOT NULL,
     OrderDate DATE NOT NULL,
-    TotalAmount INT NOT NULL,
+    TotalAmount DECIMAL(10,2) NOT NULL,
     FOREIGN KEY (CustomerID) REFERENCES Customers(CustomerID));
 
 
@@ -72,7 +77,7 @@ SELECT AVG(TotalAmount) AS AverageAmount FROM Orders;
 
 CREATE TABLE IF NOT EXISTS Products(
     ProductID INT AUTO_INCREMENT PRIMARY KEY,
-    ProductName VARCHAR(30) NOT NULL,
+    ProductName VARCHAR(30) NOT NULL UNIQUE,
     Price DECIMAL(10,2) NOT NULL,
     Stock INT NOT NULL);
 
@@ -106,8 +111,8 @@ SELECT MIN(Price) AS MinimumPrice FROM Products;
 
 CREATE TABLE IF NOT EXISTS OrderDetails(
     OrderDetailID INT AUTO_INCREMENT PRIMARY KEY,
-    OrderID INT,
-    ProductID INT,
+    OrderID INT NOT NULL,
+    ProductID INT NOT NULL,
     Quantity INT NOT NULL,
     SubTotal DECIMAL(10,2) NOT NULL,
     FOREIGN KEY (OrderID) REFERENCES Orders(OrderID),
@@ -134,4 +139,16 @@ SELECT ProductID, SUM(Quantity) AS TotalSold FROM OrderDetails
 GROUP BY ProductID ORDER BY TotalSold DESC LIMIT 3;
 
 SELECT ProductID, COUNT(*) AS TimesSold FROM OrderDetails GROUP BY ProductID;
- 
+
+SELECT
+    c.CustomerID,
+    c.Name,
+    o.OrderID,
+    o.TotalAmount
+FROM Customers AS c
+INNER JOIN Orders AS o ON o.CustomerID = c.CustomerID;
+
+SELECT OrderID, SUM(SubTotal) AS TotalRevenue
+FROM OrderDetails
+GROUP BY OrderID
+HAVING SUM(SubTotal) > 1000;
