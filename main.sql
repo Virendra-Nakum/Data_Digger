@@ -1,10 +1,5 @@
 CREATE DATABASE IF NOT EXISTS Data_Digger;
 USE Data_Digger;
- 
-DROP TABLE IF EXISTS OrderDetails;
-DROP TABLE IF EXISTS Orders;
-DROP TABLE IF EXISTS Products;
-DROP TABLE IF EXISTS Customers;
 
 -- Customers Table
 
@@ -27,7 +22,7 @@ VALUES
 (8, 'Visvakarma', 'visvakarma@gmail.com', '34 Garden City, Rajkot'),
 (9, 'Gaurav', 'gaurav@gmail.com', '67 Sunset Boulevard, Nashik'),
 (10, 'Vatshal Solanki', 'vatsal@gmail.com', '89 Palm Avenue, Indore');
-
+ 
 SELECT * FROM Customers;
 
 UPDATE Customers SET Address ='99 New Street, Surat' WHERE CustomerID=5;
@@ -49,22 +44,20 @@ CREATE TABLE IF NOT EXISTS Orders(
 
 INSERT INTO Orders(OrderID, CustomerID, OrderDate, TotalAmount)
 VALUES
-(101, 1, '2026-11-01', 9600),
-(102, 2, '2026-11-05', 6200),
-(103, 3, '2026-11-07', 3200),
-(104, 4, '2026-11-12', 950),
-(105, 5, '2026-11-18', 4700),
-(106, 6, '2026-11-21', 5400),
-(107, 7, '2026-11-23', 2750),
-(108, 8, '2026-11-25', 6800);
+(101, 1, '2026-11-01', 1000),
+(102, 2, '2026-11-05', 250),
+(103, 3, '2026-11-07', 2000),
+(104, 4, '2026-11-12', 2400),
+(105, 5, '2026-11-18', 45000),
+(106, 6, '2026-11-21', 1300),
+(107, 7, '2026-11-23', 1200),
+(108, 8, '2026-11-25', 4400);
 
 SELECT * FROM Orders;
 
 SELECT * FROM Orders WHERE CustomerID=1;
 
-UPDATE Orders SET TotalAmount=9800 WHERE OrderID=101;
-
-DELETE FROM Orders WHERE OrderID=109;
+UPDATE Orders SET TotalAmount=1100 WHERE OrderID=101;
 
 SELECT * FROM Orders WHERE OrderDate BETWEEN '2026-11-01' AND '2026-11-30';
 
@@ -82,16 +75,24 @@ CREATE TABLE IF NOT EXISTS Products(
     Stock INT NOT NULL);
 
 
-INSERT INTO Products (ProductName, Price, Stock)
+INSERT INTO Products (ProductID, ProductName, Price, Stock)
 VALUES
-('Pen', 550.00, 10),
-('Book', 250.00, 20),
-('Bag', 1500.00, 30),
-('Bottle', 800.00, 50), 
-('Laptop', 45000.00, 8),
-('Mouse', 650.00, 40),
-('Keyboard', 1200.00, 25),
-('Headphones', 2200.00, 12);
+(1, 'Pen', 550.00, 10),
+(2, 'Book', 250.00, 20),
+(3, 'Bag', 1500.00, 30),
+(4, 'Bottle', 800.00, 50),
+(5, 'Laptop', 45000.00, 8),
+(6, 'Mouse', 650.00, 40),
+(7, 'Keyboard', 1200.00, 25),
+(8, 'Headphones', 2200.00, 12);
+
+
+INSERT INTO Products (ProductID, ProductName, Price, Stock)
+VALUES (9, 'Clearance Item', 0.00, 0)
+ON DUPLICATE KEY UPDATE
+    ProductName = VALUES(ProductName),
+    Price = VALUES(Price),
+    Stock = VALUES(Stock);
 
 SELECT * FROM Products;
 
@@ -99,7 +100,7 @@ SELECT * FROM Products ORDER BY Price DESC;
 
 UPDATE Products SET Price=2000.00 WHERE ProductName='Bag';
 
-DELETE FROM Products WHERE Stock=0;
+DELETE FROM Products WHERE ProductID=9;
 
 SELECT * FROM Products WHERE Price BETWEEN 500 AND 2000;
 
@@ -118,16 +119,16 @@ CREATE TABLE IF NOT EXISTS OrderDetails(
     FOREIGN KEY (OrderID) REFERENCES Orders(OrderID),
     FOREIGN KEY (ProductID) REFERENCES Products(ProductID));
 
-INSERT INTO OrderDetails (OrderID, ProductID, Quantity, SubTotal)
+INSERT INTO OrderDetails (OrderDetailID, OrderID, ProductID, Quantity, SubTotal)
 VALUES
-(101, 1, 2, 1100.00),
-(102, 2, 1, 250.00),
-(103, 3, 1, 1500.00),
-(104, 4, 3, 2400.00),
-(105, 5, 1, 12000.00),
-(106, 6, 2, 400.00),
-(107, 7, 1, 45000.00),
-(108, 8, 2, 1300.00); 
+(1, 101, 1, 2, 1100.00),
+(2, 102, 2, 1, 250.00),
+(3, 103, 3, 1, 2000.00),
+(4, 104, 4, 3, 2400.00),
+(5, 105, 5, 1, 45000.00),
+(6, 106, 6, 2, 1300.00),
+(7, 107, 7, 1, 1200.00),
+(8, 108, 8, 2, 4400.00);
 
 SELECT * FROM OrderDetails;
 
@@ -144,8 +145,9 @@ SELECT
     c.CustomerID,
     c.Name,
     o.OrderID,
-    o.TotalAmount
-FROM Customers AS c
+    o.TotalAmount 
+    FROM Customers AS c
+
 INNER JOIN Orders AS o ON o.CustomerID = c.CustomerID;
 
 SELECT OrderID, SUM(SubTotal) AS TotalRevenue
